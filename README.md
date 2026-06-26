@@ -1,15 +1,15 @@
 # 🦓 Zebra Crossing Detector OpenCV
 
-Detector de cruces peatonales tipo cebra usando **Python** y **OpenCV**.  
-El sistema busca franjas blancas en la imagen, recorta candidatos, aplica filtros de preprocesamiento y compara cada ROI con el modelo `zebra.pkl`.
+Zebra-crossing detector using **Python** and **OpenCV**.  
+The system searches for white stripes in the image, crops candidates, applies preprocessing filters, and compares each ROI with the `zebra.pkl` model.
 
-## Vista previa de detección
+## Detection Preview
 
-Al clonar el repositorio, puedes ver un ejemplo del resultado esperado del detector:
+After cloning the repository, you can see an example of the expected detector output:
 
-![Ejemplo de detección de cruce peatonal tipo cebra](image.png)
+![Example of zebra crossing detection](image.png)
 
-🛠 Requisitos
+🛠 Requirements
 - Python 3.8+
 - opencv-python
 - numpy
@@ -17,64 +17,63 @@ Al clonar el repositorio, puedes ver un ejemplo del resultado esperado del detec
 - scikit-learn
 - joblib
 
-Instala los paquetes con:
+Install the packages with:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-🚀 Cómo funciona
-1. Entrenamiento (`resources/model.py`)
-   - Carga imágenes desde `resources/dataset/Zebra`.
-   - Extrae características HOG de cada imagen.
-   - Entrena un `OneClassSVM` para el patrón de cebra.
-   - Guarda el modelo y estadísticas de calibración de score en `resources/zebra.pkl`.
+🚀 How it works
+1. Training (`resources/model.py`)
+   - Loads images from `resources/dataset/Zebra`.
+   - Extracts HOG features from each image.
+   - Trains a `OneClassSVM` on the zebra pattern.
+   - Saves the model and score calibration statistics to `resources/zebra.pkl`.
 
-2. Detección en tiempo real (`resources/detection.py`)
-   - Si se ejecuta sin argumentos, abre automáticamente la cámara `0`.
-   - También puede analizar una imagen pasada por argumento.
-   - Encuentra áreas claras mediante filtros de gris, CLAHE, umbral adaptativo, HSV y morfología.
-   - Recorta candidatos y usa la imagen completa como respaldo cuando conviene.
-   - Extrae HOG del ROI y clasifica con `zebra.pkl`.
-   - Muestra detecciones con rectángulos, confianza calibrada, score del modelo y cantidad de franjas.
+2. Real-time detection (`resources/detection.py`)
+   - When run without arguments, it opens camera `0` automatically.
+   - It can also analyze an image passed as an argument.
+   - Finds bright areas using grayscale, CLAHE, adaptive thresholding, HSV, and morphology.
+   - Crops candidates and uses the full image as fallback when convenient.
+   - Extracts HOG from the ROI and classifies it with `zebra.pkl`.
+   - Displays detections with rectangles, calibrated confidence, model score, and stripe count.
 
-▶️ Uso
+▶️ Usage
 
-1. Entrena el modelo:
+1. Train the model:
 
 ```bash
 python resources/model.py
 ```
 
-2. Ejecuta el detector:
+2. Run the detector:
 
 ```bash
 python resources/detection.py
 ```
 
-Presiona `q` para salir.
+Press `q` to exit.
 
-3. Analiza una imagen puntual:
-
-```bash
-python resources/detection.py resources/dataset/Zebra/imagen_00050.jpg
-```
-
-4. Guarda una imagen anotada:
+3. Analyze a single image:
 
 ```bash
-python resources/detection.py resources/dataset/Zebra/imagen_00050.jpg -o salida.jpg
+python resources/detection.py resources/dataset/Zebra/image_00050.jpg
 ```
 
-5. Usa otra cámara:
+4. Save an annotated image:
+
+```bash
+python resources/detection.py resources/dataset/Zebra/image_00050.jpg -o output.jpg
+```
+
+5. Use a different camera:
 
 ```bash
 python resources/detection.py --camera 1
 ```
 
-📁 Estructura
-- `resources/model.py` — genera `zebra.pkl`
-- `resources/detection.py` — detector en tiempo real
-- `resources/dataset/Zebra` — imágenes de entrenamiento
-- `resources/zebra.pkl` — modelo entrenado
-# Zebra-Crossing-Detection-OpenCV-main
+📁 Structure
+- `resources/model.py` — generates `zebra.pkl`
+- `resources/detection.py` — real-time detector
+- `resources/dataset/Zebra` — training images
+- `resources/zebra.pkl` — trained model
